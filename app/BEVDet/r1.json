@@ -1,0 +1,175 @@
+{
+  "name": "r1",
+  "geometry_mode": "chunk_bins_v2",
+  "reference_camera": "CAM_FRONT",
+  "cameras": [
+    "CAM_FRONT_LEFT",
+    "CAM_FRONT",
+    "CAM_FRONT_RIGHT",
+    "CAM_BACK_LEFT",
+    "CAM_BACK",
+    "CAM_BACK_RIGHT"
+  ],
+  "input_shape": [
+    6,
+    3,
+    256,
+    704
+  ],
+  "resize_test": 0.0,
+  "crop_h": 0.0,
+  "mean": [
+    123.675,
+    116.28,
+    103.53
+  ],
+  "std": [
+    58.395,
+    57.12,
+    57.375
+  ],
+  "reverse_pil_rgb": true,
+  "input_order": [
+    "img",
+    "ranks_depth",
+    "ranks_feat",
+    "chunk_voxel"
+  ],
+  "inputs": {
+    "img": [
+      6,
+      3,
+      256,
+      704
+    ],
+    "ranks_depth": [
+      263936
+    ],
+    "ranks_feat": [
+      263936
+    ],
+    "chunk_voxel": [
+      16496
+    ]
+  },
+  "geometry_inputs": [
+    "ranks_depth",
+    "ranks_feat",
+    "chunk_voxel"
+  ],
+  "outputs": {
+    "reg": [
+      1,
+      2,
+      128,
+      128
+    ],
+    "height": [
+      1,
+      1,
+      128,
+      128
+    ],
+    "dim": [
+      1,
+      3,
+      128,
+      128
+    ],
+    "rot": [
+      1,
+      2,
+      128,
+      128
+    ],
+    "vel": [
+      1,
+      2,
+      128,
+      128
+    ],
+    "heatmap": [
+      1,
+      10,
+      128,
+      128
+    ],
+    "occ_logits": [
+      1,
+      16,
+      18,
+      128,
+      128
+    ]
+  },
+  "output_dtypes": {
+    "occ_logits": "uint8"
+  },
+  "classes": [
+    "car",
+    "truck",
+    "construction_vehicle",
+    "bus",
+    "trailer",
+    "barrier",
+    "motorcycle",
+    "bicycle",
+    "pedestrian",
+    "traffic_cone"
+  ],
+  "decoder": {
+    "pc_range": [
+      -51.2,
+      -51.2
+    ],
+    "out_size_factor": 8,
+    "voxel_size": [
+      0.1,
+      0.1
+    ],
+    "max_num": 500,
+    "score_threshold": 0.1,
+    "post_center_range": [
+      -61.2,
+      -61.2,
+      -10,
+      61.2,
+      61.2,
+      10
+    ],
+    "norm_bbox": true,
+    "nms_threshold": 0.2,
+    "pre_max_size": 1000,
+    "post_max_size": 500,
+    "nms_rescale_factor": [
+      1,
+      0.7,
+      0.7,
+      0.4,
+      0.55,
+      1.1,
+      1,
+      1,
+      1.5,
+      3.5
+    ]
+  },
+  "occ": {
+    "classes": 18,
+    "dz": 16,
+    "crop": [
+      36,
+      164
+    ],
+    "bound": 25.6,
+    "voxel_size": 0.4,
+    "z_min": -1
+  },
+  "decode": {
+    "reduced_color": 2,
+    "preprocess_fused": true
+  },
+  "resize_filter": "bicubic",
+  "decode_scale": 2,
+  "async": true
+}
